@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+    
+    /* Warm design system colors */
+    --sand-50: 60 20% 99%;
+    --sand-100: 60 20% 97%;
+    --sand-200: 60 20% 93%;
+    --sand-300: 60 20% 88%;
+    --sand-400: 60 20% 82%;
+    --sand-500: 60 20% 75%;
+    --sand-600: 60 20% 65%;
+    --sand-700: 60 20% 55%;
+    --sand-800: 60 20% 45%;
+    --sand-900: 60 20% 35%;
+    
+    --rose-50: 0 100% 99%;
+    --rose-100: 0 100% 97%;
+    --rose-200: 0 100% 94%;
+    --rose-300: 0 100% 88%;
+    --rose-400: 0 100% 80%;
+    --rose-500: 0 100% 70%;
+    --rose-600: 0 100% 60%;
+    --rose-700: 0 100% 50%;
+    --rose-800: 0 100% 40%;
+    --rose-900: 0 100% 30%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  /* Enhanced focus ring for better accessibility */
+  .focus-visible-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+  
+  /* Large touch targets for mobile */
+  .tap-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Warm button styles */
+  .btn-warm {
+    @apply bg-gradient-to-r from-rose-500 to-pink-500 text-white font-medium rounded-2xl px-6 py-3 transition-all duration-200 hover:from-rose-600 hover:to-pink-600 hover:shadow-warm focus-visible-ring;
+  }
+  
+  .btn-warm-secondary {
+    @apply bg-sand-100 text-sand-700 font-medium rounded-2xl px-6 py-3 transition-all duration-200 hover:bg-sand-200 focus-visible-ring border border-sand-200;
+  }
+  
+  /* Card styles */
+  .card-warm {
+    @apply bg-white rounded-2xl shadow-soft border border-sand-200/50;
+  }
+  
+  /* Input styles */
+  .input-warm {
+    @apply bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3 transition-all duration-200 focus:bg-white focus:border-rose-300 focus-visible-ring;
+  }
+}
+
+@layer utilities {
+  /* Custom slider styles */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+  
+  .slider::-webkit-slider-track {
+    background: #f5eee6;
+    height: 8px;
+    border-radius: 4px;
+  }
+  
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    background: #f43f5e;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.3);
+  }
+  
+  .slider::-moz-range-track {
+    background: #f5eee6;
+    height: 8px;
+    border-radius: 4px;
+    border: none;
+  }
+  
+  .slider::-moz-range-thumb {
+    background: #f43f5e;
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(244, 63, 94, 0.3);
+    cursor: pointer;
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+} 
